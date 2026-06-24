@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>اختبار تفاعلي</title>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+    options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
+  };
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400&display=swap');
+:root{ --bg:#0b1220; --panel:#111a2e; --text:#e5e7eb; --muted:#aab3c5; --primary:#6366f1; --primary2:#22c55e; --border:color-mix(in srgb, var(--text) 18%, transparent); --option-bg:color-mix(in srgb, var(--panel) 88%, var(--primary) 12%); --option-hover:color-mix(in srgb, var(--panel) 80%, var(--primary) 20%); --option-active:color-mix(in srgb, var(--panel) 72%, var(--primary) 28%); --radius:16px; --app-font:'Scheherazade New', Scheherazade, serif; }
+body{ margin:0; font-family:var(--app-font); background:var(--bg); color:var(--text); min-height:100vh; display:flex; justify-content:center; padding:20px; box-sizing:border-box; }
+button,input,table,th,td,label,h1,h2,h3,p,div{ font-family:var(--app-font); }
+.card{ background:var(--panel); width:100%; max-width:600px; border-radius:var(--radius); padding:24px; box-shadow:0 10px 30px rgba(0,0,0,0.3); border:1px solid var(--border); }
+h1{ margin:0 0 10px; font-size:22px; text-align:center; } .desc{ color:var(--muted); font-size:13px; margin-bottom:20px; text-align:center; line-height:1.5; }
+.quizLogoWrap{ width:162px; height:162px; border-radius:50%; overflow:hidden; margin:4px auto 18px; border:1px solid var(--border); background:rgba(255,255,255,0.06); display:flex; align-items:center; justify-content:center; }
+.quizLogo{ width:100%; height:100%; object-fit:cover; display:block; }
+.loginIntro{ text-align:center; }
+.loginForm{ width:100%; max-width:420px; margin:0 auto; }
+.loginForm label{ text-align:left; }
+.loginForm input{ text-align:left; }
+.reviewBox{ margin-top:20px; border-top:1px solid var(--border); padding-top:18px; }
+.reviewItem{ border:1px solid var(--border); border-radius:12px; padding:14px; margin-top:12px; background:color-mix(in srgb, var(--panel) 90%, var(--primary) 10%); }
+.badge{ display:inline-block; padding:4px 8px; border-radius:999px; font-size:11px; font-weight:800; margin-bottom:8px; }
+.badge.ok{ background:rgba(34,197,94,.16); color:var(--primary2); }
+.badge.no{ background:rgba(239,68,68,.16); color:#ef4444; }
+.reviewMeta{ font-size:13px; line-height:1.55; color:var(--text); }
+.reviewMeta b{ color:var(--muted); }
+label{ font-size:10px; text-transform:uppercase; font-weight:bold; color:var(--muted); margin-bottom:4px; display:block; }
+.loginForm label{ font-size:12px; }
+.loginForm input{ padding:10px 12px; }
+input{ width:100%; padding:12px; border-radius:10px; border:1px solid var(--border); background:color-mix(in srgb, var(--panel) 92%, var(--text) 8%); color:var(--text); margin-bottom:15px; box-sizing:border-box; outline:none; }
+.loginForm input{ padding:10px 12px; }
+.timerBox{ width:max-content; min-width:118px; margin:0 auto 14px; padding:8px 16px; border-radius:999px; background:linear-gradient(135deg, color-mix(in srgb, var(--primary) 18%, var(--panel) 82%), color-mix(in srgb, var(--primary2) 16%, var(--panel) 84%)); border:1px solid color-mix(in srgb, var(--primary) 42%, var(--border)); color:var(--primary2); font-size:17px; font-weight:800; letter-spacing:.04em; text-align:center; box-shadow:0 8px 22px rgba(0,0,0,.16); }
+.timeEndNotice{ margin:0 0 16px; padding:12px 14px; border-radius:14px; background:color-mix(in srgb, #ef4444 12%, var(--panel) 88%); border:1px solid color-mix(in srgb, #ef4444 46%, var(--border)); color:var(--text); text-align:center; font-size:15px; font-weight:800; }
+.btn{ background:var(--primary); color:#fff; border:none; padding:12px 20px; border-radius:10px; cursor:pointer; font-weight:800; width:100%; transition:0.2s; box-shadow:0 8px 18px rgba(0,0,0,.22); }
+.btn:hover{ filter:brightness(1.1); }
+.btn-back{ background:linear-gradient(135deg, var(--primary), var(--primary2)); color:#fff; border:1px solid rgba(255,255,255,.35); box-shadow:0 0 0 3px rgba(255,255,255,.10), 0 8px 22px rgba(0,0,0,.25); }
+.btn-back:hover{ filter:brightness(1.18); box-shadow:0 0 0 4px rgba(255,255,255,.14), 0 10px 26px rgba(0,0,0,.30); }
+.opt{ display:block; padding:14px; border:1px solid color-mix(in srgb, var(--primary) 35%, var(--border)); border-radius:10px; margin-bottom:10px; cursor:pointer; transition:0.2s; background:var(--option-bg); color:var(--text); font-weight:600; }
+.opt:hover{ background:var(--option-hover); border-color:color-mix(in srgb, var(--primary) 55%, var(--border)); } .opt.active{ border-color:var(--primary); background:var(--option-active); box-shadow:0 0 0 3px color-mix(in srgb, var(--primary) 24%, transparent); }
+.bar{ height:6px; background:rgba(255,255,255,0.05); border-radius:3px; margin-bottom:20px; overflow:hidden; }
+.fill{ height:100%; background:var(--primary); transition:width 0.3s; }
+table{ width:100%; border-collapse:collapse; margin-top:15px; font-size:12px; }
+th, td{ text-align:left; padding:8px; border-bottom:1px solid var(--border); }
+@media (min-width: 901px){ body{ overflow:hidden; } .card{ max-height:calc(100vh - 40px); overflow:auto; } }
+.loginForm{direction:rtl;} .loginForm label,.loginForm input{text-align:right; direction:rtl;} .loginForm label{font-size:14px;} th, td{text-align:right;} b,strong,h1,h2,h3,label,.btn,.opt,.badge,.reviewMeta b{font-weight:400!important;} h2{color:var(--primary2);} .opt{color:var(--text);}
+</style>
+</head>
+<body>
+<div class="card" id="app"></div>
+<script>
+const DATA = {"title":"اختبار تفاعلي","desc":"أجب عن جميع الأسئلة ثم راجع التغذية الراجعة في النهاية.","lang":"ar","randQ":false,"randA":false,"saveData":true,"classLbl":"الفصل","sheetUrl":"https://script.google.com/macros/s/AKfycbwlXbrA0ZufTrBdnR5dJ1BuZktMaXiukYAZICueid-9zpvei-EWUgECP-yh-bmhNOsB/exec","logoUrl":"","timerMinutes":0,"hasExplanation":true,"questions":[{"q":"مَاذَا حَدَثَ فِي الْفِعْلِ \"قَالَ\" وَمَا أَصْلُهُ؟","choices":["أَصْلُهُ \"قَوَلَ\" وَقُلِبَتِ الْوَاوُ أَلِفًا لِتَحَرُّكِهَا وَانْفِتَاحِ مَا قَبْلَهَا","أَصْلُهُ \"قَيَلَ\" وَقُلِبَتِ الْيَاءُ أَلِفًا لِلتَّخْفِيفِ","أَصْلُهُ \"قَالَ\" وَلَمْ يَحْدُثْ فِيهِ أَيُّ تَغْيِيرٍ صَرْفِيٍّ","أَصْلُهُ \"قَوْلٌ\" وَتَحَوَّلَ إِلَى فِعْلٍ مَاضٍ"],"answerIndex":0,"explain":"Fikirkan tentang perubahan huruf wau yang berbaris apabila didahului oleh baris fathah.","rationales":["Perkataan ini asalnya adalah 'qawala' (wazan fa'ala), di mana huruf wau ditukarkan kepada alif kerana ia berbaris dan huruf sebelumnya juga berbaris atas.","Pilihan ini salah kerana asal bagi kata kerja 'qala' adalah daripada akar kata wau (q-w-l), bukannya ya.","Setiap fi'il mu'tal (lemah) yang mempunyai alif di tengah pasti mempunyai asal-usul huruf wau atau ya yang telah berubah.","Pilihan ini merujuk kepada kata nama (masdar), bukannya proses morfologi perubahan huruf dalam kata kerja madi."]},{"q":"مَا الْفَرْقُ بَيْنَ الْفِعْلِ \"الْأَجْوَف\" وَالْفِعْلِ \"النَّاقِص\" مِنْ حَيْثُ مَوْقِعُ حَرْفِ الْعِلَّةِ؟","choices":["الْأَجْوَفُ مَا كَانَ وَسَطُهُ حَرْفَ عِلَّةٍ، وَالنَّاقِصُ مَا كَانَ آخِرُهُ حَرْفَ عِلَّةٍ","الْأَجْوَفُ مَا كَانَ آخِرُهُ حَرْفَ عِلَّةٍ، وَالنَّاقِصُ مَا كَانَ وَسَطُهُ حَرْفَ عِلَّةٍ","الْأَجْوَفُ مَا كَانَ أَوَّلُهُ حَرْفَ عِلَّةٍ، وَالنَّاقِصُ مَا كَانَ آخِرُهُ حَرْفَ عِلَّةٍ","كِلَاهُمَا يَشْتَرِكَانِ فِي وُجُودِ حَرْفِ الْعِلَّةِ فِي أَوَّلِ الْفِعْلِ"],"answerIndex":0,"explain":"Bayangkan kedudukan 'ain' fi'il untuk Ajwaf dan 'lam' fi'il untuk Naqis.","rationales":["Ajwaf bermaksud 'berongga' (huruf lemah di tengah), manakala Naqis bermaksud 'kurang' (huruf lemah di hujung).","Pilihan ini terbalik antara definisi Ajwaf dan Naqis dalam istilah ilmu Sarf.","Huruf lemah di awal perkataan dipanggil fi'il Mithal, bukannya Ajwaf.","Kedua-dua jenis fi'il ini dibedakan berdasarkan kedudukan huruf lemah yang bukan di awal perkataan."]},{"q":"مَا التَّغْيِيرُ الصَّرْفِيُّ الَّذِي يَحْدُثُ عِنْدَ تَصْرِيفِ الْفِعْلِ \"دَعَا\" مَعَ ضَمِيرِ الْجَمْعِ \"هُمْ\"؟","choices":["تُحْذَفُ لَامُ الْفِعْلِ (الْأَلِفُ) لِالْتِقَاءِ السَّاكِنَيْنِ فَتُصْبِحُ \"دَعَوْا\"","تَبْقَى الْأَلِفُ كَمَا هِيَ وَتُضَافُ الْوَاوُ فَتُصْبِحُ \"دَعَاوا\"","تُقْلَبُ الْأَلِفُ إِلَى يَاءٍ فَتُصْبِحُ \"دَعَيُوا\"","يُحْذَفُ الْفَاعِلُ وَيُبْنَى الْفِعْلُ لِلْمَجْهُولِ"],"answerIndex":0,"explain":"Ingat peraturan bahasa Arab apabila dua huruf mati (sukun) bertemu.","rationales":["Apabila alif (lam fi'il) bertemu dengan wau jama' yang sukun, alif digugurkan mengikut kaedah Iltiqa' al-Sakinain.","Bahasa Arab tidak membenarkan dua huruf sukun bertemu berturut-turut tanpa perubahan dalam struktur kata kerja.","Pertukaran kepada ya tidak berlaku dalam konteks ini kerana asal alif dalam 'da'a' adalah wau.","Soalan ini bertanyakan tentang tasrif (konjugasi) aktif, bukannya penukaran kepada bentuk pasif."]},{"q":"هَلْ عِبَارَةُ \"كُلُّ حَرْفٍ زَائِدٍ فِي بِنَاءِ الْفِعْلِ لَا يُؤَدِّي إِلَى تَغْيِيرٍ فِي مَعْنَاهُ الْأَصْلِيِّ\" صَحِيحَةٌ؟","choices":["عِبَارَةٌ خَاطِئَةٌ؛ لِأَنَّ الزِّيَادَةَ فِي الْمَبْنَى تُفِيدُ زِيَادَةً فِي الْمَعْنَى","عِبَارَةٌ صَحِيحَةٌ؛ لِأَنَّ الْمَعْنَى يَبْقَى ثَابِتًا مَهْمَا زَادَتِ الْحُرُوفُ","عِبَارَةٌ صَحِيحَةٌ؛ لِأَنَّ الزِّيَادَةَ لِلتَّجْمِيلِ اللَّفْظِيِّ فَقَطْ","عِبَارَةٌ خَاطِئَةٌ؛ لِأَنَّ الزِّيَادَةَ تَحْذِفُ الْمَعْنَى الْأَصْلِيَّ تَمَامًا"],"answerIndex":0,"explain":"Fikirkan perbezaan antara 'ampun' (ghafara) dan 'minta ampun' (istaghfara).","rationales":["Dalam ilmu Sarf, penambahan huruf pada struktur perkataan (mabna) biasanya akan membawa kepada perubahan atau penambahan makna.","Ini bercanggah dengan prinsip asas bahasa Arab di mana setiap imbuhan mempunyai fungsi makna tersendiri.","Walaupun ada unsur keindahan, tujuan utama penambahan huruf adalah untuk mengubah fungsi atau maksud kata kerja.","Penambahan huruf tidak membuang makna asal tetapi menambah atau mengubahsuai nuansa makna tersebut."]},{"q":"قَارِنْ بَيْنَ الْفِعْلَيْنِ \"خَرَجَ\" وَ\"أَخْرَجَ\" مِنْ حَيْثُ نَوْعُ الْفِعْلِ وَالدَّلَالَةُ عَلَى التَّعْدِيَةِ.","choices":["\"خَرَجَ\" فِعْلٌ مُجَرَّدٌ (لَازِمٌ)، وَ\"أَخْرَجَ\" فِعْلٌ مَزِيدٌ (مُتَعَدٍّ) بِالْهَمْزَةِ","كِلَاهُمَا فِعْلَانِ مُجَرَّدَانِ وَلَا فَرْقَ بَيْنَهُمَا فِي التَّعْدِيَةِ","\"خَرَجَ\" مُتَعَدٍّ وَ\"أَخْرَجَ\" لَازِمٌ","كِلَاهُمَا فِعْلَانِ مَزِيدَانِ وَيَدُلَّانِ عَلَى الطَّلَبِ"],"answerIndex":0,"explain":"Satu adalah kata kerja asas (keluar) dan satu lagi mempunyai imbuhan hamzah (mengeluarkan).","rationales":["'Kharaja' adalah kata kerja asas tanpa imbuhan, manakala penambahan hamzah di awal 'akhraja' menjadikannya kata kerja transitif.","Pilihan ini salah kerana 'akhraja' mengandungi huruf tambahan (hamzah) yang mengubah status transitifnya.","Pernyataan ini terbalik; 'keluar' (lazim) tidak memerlukan objek manakala 'mengeluarkan' (muta'addi) memerlukannya.","Hanya wazan 'istaf'ala' yang lazimnya menunjukkan maksud meminta (talab), bukannya wazan 'af'ala'."]},{"q":"كَيْفَ تُمَيِّزُ بَيْنَ الْفِعْلِ اللَّازِمِ وَالْفِعْلِ الْمُتَعَدِّي فِي الْجُمْلَةِ؟","choices":["الْفِعْلُ اللَّازِمُ يَكْتَفِي بِفَاعِلِهِ، أَمَّا الْمُتَعَدِّي فَيَتَجَاوَزُ أَثَرُهُ الْفَاعِلَ إِلَى الْمَفْعُولِ بِهِ","الْفِعْلُ اللَّازِمُ يَحْتَاجُ إِلَى مَفْعُولَيْنِ، وَالْمُتَعَدِّي يَكْتَفِي بِفَاعِلِهِ","لَا يُوجَدُ فَرْقٌ بَيْنَهُمَا إِلَّا فِي حُرُوفِ الْعِلَّةِ","الْمُتَعَدِّي يَبْدَأُ دَائِمًا بِحَرْفِ الْمِيمِ"],"answerIndex":0,"explain":"Fikirkan tentang kata kerja yang memerlukan objek (maful bih) untuk menyempurnakan maksud.","rationales":["Perbezaan utama terletak pada keperluan objek; Fi'il Lazim (intransitif) cukup dengan subjek sahaja untuk difahami.","Definisi ini terbalik dan tidak tepat mengikut kaedah nahu dan sarf.","Istilah Lazim dan Muta'addi berkaitan dengan struktur ayat dan objek, bukannya jenis huruf sahih atau mu'tal.","Awalan mim biasanya merujuk kepada Ism Maf'ul atau Masdar Mim, bukannya penentu bagi fi'il muta'addi."]},{"q":"كَيْفَ يَتَحَوَّلُ الْفِعْلُ اللَّازِمُ \"خَرَجَ\" إِلَى فِعْلٍ مُتَعَدٍّ بِاسْتِخْدَامِ الْهَمْزَةِ؟","choices":["بِزِيَادَةِ الْهَمْزَةِ فِي أَوَّلِهِ لِيُصْبِحَ \"أَخْرَجَ\"","بِزِيَادَةِ الْهَمْزَةِ فِي آخِرِهِ لِيُصْبِحَ \"خَرَجَأَ\"","بِتَحْوِيلِهِ إِلَى مَصْدَرٍ بِالْهَمْزَةِ \"إِخْرَاج\"","بِحَذْفِ حَرْفِ الْخَاءِ وَوَضْعِ الْهَمْزَةِ مَكَانَهُ"],"answerIndex":0,"explain":"Gunakan imbuhan di awal perkataan mengikut wazan $af'ala$.","rationales":["Penambahan hamzah qata' di awal fi'il mujarrad (wazan af'ala) adalah kaedah standard untuk menjadikannya transitif (ta'diyah).","Penambahan hamzah di hujung tidak wujud sebagai kaedah untuk menukar status transitif fi'il.","'Ikhraj' adalah kata nama (masdar), bukannya kata kerja (fi'il) muta'addi.","Huruf asal (fa, ain, lam) tidak boleh dibuang sesuka hati kerana ia akan merosakkan makna akar kata."]},{"q":"اسْتَخْرِجِ الْفِعْلَ الْمُتَعَدِّيَ وَالْمَفْعُولَ بِهِ مِنْ جُمْلَةِ: \"فَهِمَ الطَّالِبُ مَسَائِلَ الصَّرْفِ\".","choices":["الْفِعْلُ الْمُتَعَدِّي: \"فَهِمَ\"، وَالْمَفْعُولُ بِهِ: \"مَسَائِلَ\"","الْفِعْلُ الْمُتَعَدِّي: \"الطَّالِبُ\"، وَالْمَفْعُولُ بِهِ: \"فَهِمَ\"","الْفِعْلُ الْمُتَعَدِّي: \"مَسَائِلَ\"، وَالْمَفْعُولُ بِهِ: \"الصَّرْفِ\"","لَا يُوجَدُ فِعْلٌ مُتَعَدٍّ فِي هَذِهِ الْجُمْلَةِ"],"answerIndex":0,"explain":"Cari kata kerja yang memerlukan penjelasan tentang apa yang dilakukan.","rationales":["'Fahima' memerlukan objek untuk menjelaskan apa yang difahami, dan 'masaila' (masalah-masalah) bertindak sebagai objek tersebut.","Pilihan ini salah kerana 'Al-Talib' adalah pelaku (subjek) dan 'Fahima' adalah perbuatan (kata kerja).","'Masaila' adalah objek dan 'Al-Sarf' adalah mudhaf ilaih, bukannya kata kerja.","Ayat ini jelas mempunyai perbuatan yang memberi kesan kepada objek, maka ia mempunyai fi'il muta'addi."]},{"q":"حَوِّلِ الْفِعْلَ \"نَصَرَ\" مِنَ الْمَبْنِيِّ لِلْمَعْلُومِ إِلَى الْمَبْنِيِّ لِلْمَجْهُولِ مَعَ الضَّبْطِ التَّامِّ.","choices":["نُصِرَ","يُنْصَرُ","نَصَرَ","نَصْرًا"],"answerIndex":0,"explain":"Gunakan kaedah dhommah di awal dan kasrah sebelum akhir.","rationales":["Bentuk pasif (Majhul) bagi fi'il madi tiga huruf dibina dengan baris dhommah pada huruf pertama dan kasrah pada huruf sebelum akhir.","Pilihan ini adalah bentuk pasif bagi fi'il mudhari' (sedang berlaku), bukannya fi'il madi (telah berlaku).","Ini adalah bentuk aktif (Ma'lum) yang asal, bukannya bentuk pasif.","Ini adalah kata terbitan (masdar), bukannya kata kerja bentuk pasif."]},{"q":"لِمَاذَا حُذِفَ الْفَاعِلُ فِي قَوْلِهِ تَعَالَى: (وَخُلِقَ الْإِنْسَانُ ضَعِيفًا)؟","choices":["لِلْعِلْمِ بِالْفَاعِلِ (وَهُوَ اللهُ تَعَالَى) وَتَعْظِيمِهِ","لِأَنَّ الْفَاعِلَ مَجْهُولٌ وَلَا يَعْرِفُهُ أَحَدٌ","لِأَنَّ الْإِنْسَانَ هُوَ مَنْ خَلَقَ نَفْسَهُ","لِأَنَّ الْفِعْلَ لَا يَحْتَاجُ إِلَى فَاعِلٍ أَبَدًا"],"answerIndex":0,"explain":"Fikirkan tentang siapakah satu-satunya Pencipta yang diketahui oleh semua orang.","rationales":["Subjek digugurkan kerana semua orang sudah tahu bahawa hanya Allah yang Maha Pencipta, sekaligus untuk memuliakan nama-Nya.","Dalam konteks penciptaan manusia, penciptanya sangat dikenali maka alasan 'tidak tahu' adalah tidak tepat.","Pernyataan ini salah dari segi fakta dan nahu; manusia adalah yang dicipta (naib fail), bukan pencipta.","Setiap perbuatan (fi'il) dalam bahasa Arab secara teori memerlukan pelaku, walaupun ia digugurkan dalam struktur pasif."]},{"q":"صُغِ الْمَصْدَرَ الصَّحِيحَ لِلْأَفْعَالِ الْآتِيَةِ: \"دَخَلَ\" وَ\"أَكْرَمَ\".","choices":["دُخُولًا وَإِكْرَامًا","دَاخِلًا وَمُكْرَمًا","تَدْخِيلًا وَتَكْرِيمًا","دَخْلًا وَكَرَمًا"],"answerIndex":0,"explain":"Cari perkataan yang membawa maksud 'masuk' dan 'memuliakan' sebagai kata nama.","rationales":["Masdar bagi 'dakhala' mengikut wazan fu'ul (dukhul) dan 'akrama' mengikut wazan if'al (ikram).","Pilihan ini merujuk kepada Ism Fail dan Ism Maf'ul, bukannya kata terbitan abstrak (masdar).","Ini adalah masdar bagi wazan 'fa''ala' (dakh-khala dan karrama), bukannya wazan yang diminta.","Walaupun dekat, 'karam' adalah sifat manakala 'ikram' adalah perbuatan memuliakan mengikut wazan fi'ilnya."]},{"q":"مَا وَزْنُ مَصْدَرِ الْفِعْلَيْنِ \"انْكَسَرَ\" وَ\"اسْتَخْرَجَ\"؟","choices":["انْفِعَال وَاسْتِفْعَال","تَفَاعُل وَإِفْعَال","فِعَال وَمُفَاعَلَة","تَفْعِيل وَفَعْل"],"answerIndex":0,"explain":"Padankan wazan masdar dengan huruf tambahan yang ada pada kata kerjanya.","rationales":["Fi'il wazan 'infa'ala' masdarnya ialah 'infi'al', manakala 'istaf'ala' masdarnya ialah 'istif'al'.","Wazan ini tidak sepadan dengan imbuhan huruf tambahan (alif-nun dan ista) pada fi'il yang diberikan.","Ini adalah wazan masdar bagi fi'il yang mempunyai empat huruf dengan pola 'fa'ala' (seperti jihad/mujahadah).","Pola ini digunakan untuk fi'il yang mempunyai sabdu di tengah (tadh'if) atau fi'il tiga huruf asas."]},{"q":"اسْتَخْرِجِ الْمَصَادِرَ مِنْ جُمْلَةِ: \"إِكْرَامُ الضَّيْفِ وَاجِبٌ، وَطَلَبُ الْعِلْمِ فَرِيضَةٌ\".","choices":["إِكْرَامٌ وَطَلَبٌ","الضَّيْفِ وَالْعِلْمِ","وَاجِبٌ وَفَرِيضَةٌ","إِكْرَامُ وَالْعِلْمِ"],"answerIndex":0,"explain":"Cari kata nama yang asalnya diambil daripada perbuatan (fi'il).","rationales":["Kedua-dua perkataan ini adalah masdar (kata terbitan) yang menunjukkan konsep perbuatan tanpa terikat dengan masa.","Ini adalah kata nama benda/manusia yang bertindak sebagai mudhaf ilaih, bukannya masdar daripada kata kerja.","Pilihan ini adalah kata sifat atau hukum yang bertindak sebagai khabar (predikat) dalam ayat tersebut.","Hanya satu daripada perkataan ini adalah masdar, manakala yang satu lagi adalah kata nama am."]},{"q":"اشْتَقَّ \"اسْمَ الْفَاعِلِ\" وَ\"اسْمَ الْمَفْعُولِ\" مِنَ الْفِعْلِ الثُّلَاثِيِّ \"كَتَبَ\".","choices":["اسْمُ الْفَاعِلِ: \"كَاتِبٌ\"، وَاسْمُ الْمَفْعُولِ: \"مَكْتُوبٌ\"","اسْمُ الْفَاعِلِ: \"مَكْتُوبٌ\"، وَاسْمُ الْمَفْعُولِ: \"كَاتِبٌ\"","اسْمُ الْفَاعِلِ: \"كِتَابَةٌ\"، وَاسْمُ الْمَفْعُولِ: \"مَكْتَبٌ\"","اسْمُ الْفَاعِلِ: \"كَاتِبٌ\"، وَاسْمُ الْمَفْعُولِ: \"يَكْتُبُ\""],"answerIndex":0,"explain":"Gunakan wazan $fā'il$ untuk pelaku dan $maf'ūl$ untuk objek perbuatan.","rationales":["Bagi fi'il tiga huruf, Ism Fa'il dibina mengikut wazan 'Fa'il' dan Ism Maf'ul mengikut wazan 'Maf'ul'.","Pilihan ini terbalik antara pelaku (Fa'il) dan yang kena laku (Maf'ul).","'Kitabah' ialah masdar dan 'Maktab' ialah kata nama tempat (Ism Makan).","'Yaktubu' ialah kata kerja (fi'il mudhari'), bukannya kata nama terbitan Ism Maf'ul."]},{"q":"مَا أَهَمِّيَّةُ اسْتِخْدَامِ \"اسْمِ التَّفْضِيلِ\" فِي الْكَلَامِ؟","choices":["بَيَانُ اشْتِرَاكِ شَيْئَيْنِ فِي صِفَةٍ وَزِيَادَةُ أَحَدِهِمَا عَلَى الْآخَرِ","لِلدَّلَالَةِ عَلَى الزَّمَانِ الَّذِي وَقَعَ فِيهِ الْفِعْلُ","لِلدَّلَالَةِ عَلَى الْآلَةِ الَّتِي يُؤَدَّى بِهَا الْفِعْلُ","لِتَحْوِيلِ الْفِعْلِ الْمَاضِي إِلَى فِعْلِ أَمْرٍ"],"answerIndex":0,"explain":"Fikirkan contoh ayat 'Matahari lebih besar daripada Bulan'.","rationales":["Ism Tafdil digunakan untuk membandingkan dua benda yang mempunyai sifat yang sama, tetapi satu lebih unggul daripada yang lain.","Fungsi menunjukkan masa adalah tugas bagi kata kerja (fi'il) atau kata nama masa (Ism Zaman).","Fungsi ini merujuk kepada Ism Alah (seperti kunci atau pen), bukannya perbandingan sifat.","Perubahan jenis kata kerja adalah proses tasrif fi'il, bukannya fungsi bagi kata nama perbandingan (Ism Tafdil)."]}]}; 
+const UI = {"name":"الاسم الكامل","class":"الفصل","start":"ابدأ الاختبار","next":"التالي","back":"رجوع","finish":"إنهاء","retake":"إعادة الاختبار","rank":"أفضل 10 نتائج","saving":"جارٍ حفظ البيانات...","result":"النتيجة","q":"س","tableName":"الاسم","tableClass":"الفصل","percent":"%","alertInfo":"يرجى إدخال المعلومات.","alertChoose":"يرجى اختيار إجابة.","review":"مراجعة الإجابات","questionLabel":"السؤال","answerLabel":"الإجابة","explanationLabel":"الشرح","correct":"صحيح","incorrect":"غير صحيح","feedbackCorrect":"الإجابة صحيحة، لا توجد ملاحظات.","feedbackWrong":"الإجابة لا توافق الفكرة الأساسية.","noRefNote":"لم يتم العثور على شرح في ملف الأسئلة المرفوع.","timeEnd":"انتهى الوقت"};
+let state = { mode:'login', idx:0, ans:[], name:'', class:'', qs:[], loading:false, ranking:[], endTime:0, remaining:0, timeEnded:false };
+let timerInterval = null;
+function esc(v){ return String(v ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function formatTime(ms){ const total = Math.max(0, Math.ceil(ms/1000)); const m = Math.floor(total/60); const s = total % 60; return String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0'); }
+function startTimer(){ if(timerInterval) clearInterval(timerInterval); if(!DATA.timerMinutes) return; state.endTime = Date.now() + DATA.timerMinutes * 60000; timerInterval = setInterval(() => { state.remaining = state.endTime - Date.now(); if(state.remaining <= 0){ clearInterval(timerInterval); timerInterval = null; state.timeEnded = true; finish(); } else if(state.mode === 'quiz') { const el = document.getElementById('timerBox'); if(el) el.textContent = formatTime(state.remaining); } }, 1000); }
+function timerHtml(){ return DATA.timerMinutes && state.mode === 'quiz' ? '<div class="timerBox" id="timerBox">' + formatTime(state.endTime - Date.now()) + '</div>' : ''; }
+function buildReview(){
+  return '<div class="reviewBox"><h3 style="text-align:center; margin:0 0 12px;">' + UI.review + '</h3>' +
+    state.qs.map((q,i) => {
+      const picked = state.ans[i];
+      const ok = picked === q.answerIndex;
+      const userAns = picked === null || picked === undefined ? '-' : q.choices[picked];
+      const selectedRationale = q.rationales && picked !== null && picked !== undefined ? q.rationales[picked] : "";
+      const correctRationale = q.rationales ? q.rationales[q.answerIndex] : "";
+      const fb = selectedRationale || correctRationale || q.explain || (ok ? UI.feedbackCorrect : UI.feedbackWrong + " " + UI.noRefNote);
+      return '<div class="reviewItem">' +
+        '<span class="badge ' + (ok ? 'ok' : 'no') + '">' + (ok ? UI.correct : UI.incorrect) + '</span>' +
+        '<div class="reviewMeta"><b>' + UI.questionLabel + ':</b> ' + esc(q.q) + '</div>' +
+        '<div class="reviewMeta"><b>' + UI.answerLabel + ':</b> ' + esc(userAns) + '</div>' +
+        '<div class="reviewMeta"><b>' + UI.explanationLabel + ':</b> ' + esc(fb) + '</div>' +
+      '</div>';
+    }).join('') + '</div>';
+}
+
+function render(){
+  const app = document.getElementById('app');
+  if(state.mode==='login'){
+    const logoHtml = DATA.logoUrl ? '<div class="quizLogoWrap"><img class="quizLogo" src="' + esc(DATA.logoUrl) + '" alt="Logo"></div>' : '';
+    app.innerHTML = '<div class="loginIntro">' + logoHtml + '<h1>' + DATA.title + '</h1><p class="desc">' + DATA.desc + '</p></div>' +
+      '<div class="loginForm"><label>' + UI.name + '</label><input type="text" id="u_name" value="' + esc(state.name) + '">' +
+      '<label>' + UI.class + '</label><input type="text" id="u_class" value="' + esc(state.class) + '">' +
+      '<button class="btn" onclick="start()">' + UI.start + '</button></div>';
+  } else if(state.mode==='quiz'){
+    const q = state.qs[state.idx];
+    const backBtn = state.idx > 0 ? '<button class="btn btn-back" style="margin-top:10px;" onclick="back()">' + UI.back + '</button>' : '';
+    const finishBtn = state.idx === state.qs.length - 1 ? '<button class="btn" style="margin-top:10px;" onclick="next()">' + UI.finish + '</button>' : '';
+    app.innerHTML = timerHtml() + '<div class="bar"><div class="fill" style="width:' + ((state.idx)/state.qs.length)*100 + '%"></div></div>' +
+      '<div style="font-size:11px; color:var(--muted); margin-bottom:10px;">' + UI.q + ' ' + (state.idx+1) + ' / ' + state.qs.length + '</div>' +
+      '<h2 style="font-size:17px; margin-bottom:20px;">' + q.q + '</h2>' +
+      q.choices.map((c,i) => '<div class="opt ' + (state.ans[state.idx]===i?'active':'') + '" onclick="setAns(' + i + ')">' + c + '</div>').join('') +
+      finishBtn + backBtn;
+  } else if(state.mode==='result'){
+    let score = state.ans.reduce((acc, a, i) => acc + (a === state.qs[i].answerIndex ? 1 : 0), 0);
+    let pct = Math.round((score/state.qs.length)*100);
+    let html = '<h1>' + UI.result + '</h1>' + (state.timeEnded ? '<div class="timeEndNotice">' + UI.timeEnd + '</div>' : '') + '<div style="font-size:48px; font-weight:900; color:var(--primary2);">' + pct + '% (' + score + '/' + state.qs.length + ')</div>';
+    html += buildReview();
+    if(DATA.saveData){
+      html += '<div style="margin-top:20px; border-top:1px solid var(--border); padding-top:20px;"><h3 style="text-align:center;">' + UI.rank + '</h3>';
+      if(state.loading) html += '<p>' + UI.saving + '</p>';
+      else if(state.ranking.length > 0) {
+        html += '<table><tr><th>#</th><th>' + UI.tableName + '</th><th>' + UI.tableClass + '</th><th>' + UI.percent + '</th></tr>' + 
+          state.ranking.map((r,i) => '<tr><td>' + (i+1) + '</td><td>' + esc(r.name) + '</td><td>' + esc(r.class) + '</td><td>' + esc(r.percent) + '</td></tr>').join('') + '</table>';
+      }
+      html += '</div>';
+    }
+    html += '<button class="btn" style="margin-top:20px;" onclick="location.reload()">' + UI.retake + '</button>';
+    app.innerHTML = html;
+  }
+  if (window.MathJax && window.MathJax.typeset) window.MathJax.typeset();
+}
+function start(){
+  state.name = document.getElementById('u_name').value.trim(); 
+  state.class = document.getElementById('u_class').value.trim();
+  if(!state.name || !state.class) return alert(UI.alertInfo);
+  state.qs = JSON.parse(JSON.stringify(DATA.questions));
+  if(DATA.randQ) state.qs.sort(() => Math.random()-0.5);
+  if(DATA.randA) state.qs.forEach(q => {
+    const originalCorrect = q.choices[q.answerIndex];
+    const rationales = Array.isArray(q.rationales) ? q.rationales : [];
+    const pairs = q.choices.map((choice, idx) => ({ choice, rationale: rationales[idx] || "" }));
+    pairs.sort(() => Math.random()-0.5);
+    q.choices = pairs.map(p => p.choice);
+    q.rationales = pairs.map(p => p.rationale);
+    q.answerIndex = q.choices.indexOf(originalCorrect);
+  });
+  state.ans = new Array(state.qs.length).fill(null);
+  state.timeEnded = false;
+  state.mode = 'quiz'; startTimer(); render();
+}
+function setAns(i){ state.ans[state.idx] = i; if(state.idx < state.qs.length - 1){ state.idx++; } render(); }
+function back(){ if(state.idx > 0){ state.idx--; render(); } }
+function next(){
+  if(state.ans[state.idx]===null) return alert(UI.alertChoose);
+  if(state.idx < state.qs.length - 1){ state.idx++; render(); }
+  else { finish(); }
+}
+async function finish(){
+  if(timerInterval){ clearInterval(timerInterval); timerInterval = null; }
+  state.mode = 'result'; render();
+  if(DATA.saveData && DATA.sheetUrl){
+    state.loading = true; render();
+    let score = state.ans.reduce((acc, a, i) => acc + (a === state.qs[i].answerIndex ? 1 : 0), 0);
+    let pct = Math.round((score/state.qs.length)*100);
+    try {
+      await fetch(DATA.sheetUrl, { method:'POST', body: JSON.stringify({name:state.name, class:state.class, score:score, percent:pct}), mode:'no-cors' });
+      setTimeout(async () => {
+        try { const res = await fetch(DATA.sheetUrl); state.ranking = await res.json(); render(); } catch(e){}
+        state.loading = false; render();
+      }, 1500);
+    } catch(e){ state.loading = false; render(); }
+  }
+}
+render();
+</script>
+</body></html>
